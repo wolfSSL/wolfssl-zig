@@ -1,0 +1,14 @@
+{
+  "id": "wolfssl-zig-6ja",
+  "title": "Doc: cmac.zig verify comment names wrong wolfSSL function",
+  "description": "Comment in cmac.zig says 'wc_AesCmacVerify_ex returns 1 (positive) for an authentication mismatch'. But the code calls wc_AesCmacVerify (the non-_ex wrapper), not _ex directly. The behavior is correct (confirmed from wolfSSL source), but the comment names the wrong function. A reader who greps for wc_AesCmacVerify_ex to understand the return convention will miss it. Fix: 'wc_AesCmacVerify returns 1 on auth mismatch (delegating to wc_AesCmacVerify_ex which sets ret = compareRet ? 1 : 0)'",
+  "status": "closed",
+  "priority": 4,
+  "issue_type": "task",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:10:26Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T16:19:22Z",
+  "closed_at": "2026-04-12T16:19:22Z",
+  "close_reason": "Fixed: comment now cites wc_AesCmacVerify_ex (not wc_AesCmacVerify) with source file/line reference"
+}

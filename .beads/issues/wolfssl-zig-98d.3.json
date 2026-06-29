@@ -1,0 +1,24 @@
+{
+  "id": "wolfssl-zig-98d.3",
+  "title": "Map missing ASN/certificate crypto error codes",
+  "description": "ASN and certificate error codes not yet in mapCryptoError that are reachable through the x509 and TLS bindings:\\n- ASN_INPUT_E: ASN input data invalid\\n- ASN_LEN_E: ASN length invalid\\n- ASN_SIG_HASH_E: ASN signature hash mismatch\\n- ASN_SIG_KEY_E: ASN signature key mismatch\\n- ASN_DH_KEY_E: ASN DH key error\\n- ASN_ECC_KEY_E: ASN ECC key error\\n- ASN_ALT_NAME_E: ASN alternative name error\\n- ASN_CRL_CONFIRM_E: CRL confirmation error\\n- ASN_OCSP_CONFIRM_E: OCSP confirmation error\\nCross-reference against the full ASN_* list in error-crypt.h vs what is already in errors.zig.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T03:22:57Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T03:58:35Z",
+  "closed_at": "2026-04-12T03:58:35Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-98d.3",
+      "depends_on_id": "wolfssl-zig-98d",
+      "type": "parent-child",
+      "created_at": "2026-04-11T20:22:57Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

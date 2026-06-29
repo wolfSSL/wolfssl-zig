@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-1cx",
+  "title": "Add SHA3 standalone hash KATs",
+  "description": "SHA3-256/384/512 are bound in hash.zig and used indirectly via HMAC tests, but have zero standalone test coverage. Need direct NIST FIPS 202 test vectors for wc_Sha3_256Hash / wc_Sha3_384Hash / wc_Sha3_512Hash via the Hash() generic. Also add HMAC-SHA3-384 and HMAC-SHA3-512 KATs — both aliases are defined in hmac.zig (lines 58-59) but completely untested.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T15:33:11Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T15:39:40Z",
+  "closed_at": "2026-04-12T15:39:40Z",
+  "close_reason": "Closed"
+}

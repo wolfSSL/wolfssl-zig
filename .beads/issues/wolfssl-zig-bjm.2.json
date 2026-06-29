@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-bjm.2",
+  "title": "Add SHA-224 to hash.Algorithm enum and Hash() generic (if decided to include)",
+  "description": "Add sha224 variant to hash.Algorithm. Wire wc_InitSha224/wc_Sha224Update/wc_Sha224Final/wc_Sha224Hash/wc_Sha224Free into the Hash() comptime generic. Add NIST SHA-224 KAT. HMAC-SHA224 follows automatically via Hmac(algo) if the hash is wired.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:28:22Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T03:00:28Z",
+  "closed_at": "2026-04-12T03:00:28Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-bjm.2",
+      "depends_on_id": "wolfssl-zig-bjm",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:28:22Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

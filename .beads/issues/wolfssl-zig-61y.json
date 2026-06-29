@@ -1,0 +1,14 @@
+{
+  "id": "wolfssl-zig-61y",
+  "title": "Bug: ChaCha20.process uses wrong error name for size mismatch",
+  "description": "process() checks 'if (out.len \\!= in.len) return error.BufferTooSmall'. This fires when out.len \u003e in.len too. BufferTooSmall implies the output is undersized, which is false when out is larger. The correct name is error.LengthMismatch or error.InvalidInputLength. Callers matching on error.BufferTooSmall from AES contexts (where it means 'output buffer too small') will be confused by the different semantics.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:10:15Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T16:19:21Z",
+  "closed_at": "2026-04-12T16:19:21Z",
+  "close_reason": "Fixed: renamed error.BufferTooSmall to error.LengthMismatch in ChaCha20.process — the condition fires for both too-small and too-large buffers"
+}

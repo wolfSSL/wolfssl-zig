@@ -1,0 +1,28 @@
+{
+  "id": "wolfssl-zig-0cn.11",
+  "title": "PaddingHash enum: prevents hash/MGF mismatch in PSS and OAEP",
+  "description": "The old API took hash_type: c.wc_HashType and mgf: c_int as separate parameters. A caller could pass WC_HASH_TYPE_SHA256 with WC_MGF1SHA384 — a silent mismatch that produces incorrect results. PaddingHash derives both from one enum value, making mismatch impossible. A reviewer might suggest exposing separate hash/MGF parameters for flexibility (e.g., to support non-standard MGF hash). Reject this: the PSS spec (RFC 8017) recommends using the same hash for both, and there is no use case for cross-hash MGF in practice.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:55:11Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T17:05:26Z",
+  "closed_at": "2026-04-12T17:05:26Z",
+  "close_reason": "decision records — informational only, no action needed",
+  "labels": [
+    "library",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-0cn.11",
+      "depends_on_id": "wolfssl-zig-0cn",
+      "type": "parent-child",
+      "created_at": "2026-04-12T09:55:10Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

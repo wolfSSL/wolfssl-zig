@@ -1,0 +1,16 @@
+{
+  "id": "wolfssl-zig-swl",
+  "title": "debug.assert for key length allows buffer overflow in release builds",
+  "description": "AesCbcEncrypt.init, AesCbcDecrypt.init, AesCtr.init use std.debug.assert(key.len == 16 or key.len == 24 or key.len == 32). In ReleaseFast, debug.assert is a no-op and Zig bounds checks are disabled. A caller passing key.len \u003e 32 will trigger @memcpy into self.key[0..key.len] which overflows the 32-byte array — UB / heap corruption. Fix: return error.InvalidKeyLength.",
+  "acceptance_criteria": "init returns error.InvalidKeyLength for invalid key sizes; test confirms this in release mode; inline comment explains why debug.assert was wrong here",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T05:44:08Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T05:46:04Z",
+  "closed_at": "2026-04-12T05:46:04Z",
+  "close_reason": "Closed"
+}

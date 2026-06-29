@@ -1,0 +1,16 @@
+{
+  "id": "wolfssl-zig-ue8",
+  "title": "AES CBC/CTR key material not zeroed on deinit",
+  "description": "AesCbcEncrypt, AesCbcDecrypt, and AesCtr embed a [32]u8 key field that is never zeroed in deinit(). wc_AesDelete is called but self.key is left in heap memory until overwritten. DhKeyPair.deinit() correctly uses std.crypto.secureZero on priv_buf — AES structs must do the same.",
+  "acceptance_criteria": "deinit calls secureZero on self.key before wc_AesDelete; tests pass in ReleaseFast; inline comment explains why",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T05:43:59Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T05:46:04Z",
+  "closed_at": "2026-04-12T05:46:04Z",
+  "close_reason": "Closed"
+}

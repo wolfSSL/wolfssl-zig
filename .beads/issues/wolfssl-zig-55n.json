@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-55n",
+  "title": "Add SECP256K1 KAT to ecc.zig",
+  "description": "ecc.zig test coverage gaps found by reading the file directly:\n- secp256k1: has sign/verify KAT (OpenSSL oracle, lines 333-377), but NO ECDH KAT — only P-256 ECDH round-trips exist\n- P-384: no dedicated KATs of any kind; only appears in a size-comparison test in tests.zig (line 1076) that does not verify correctness of any cryptographic output\n- P-521: created separate bead wolfssl-zig-rq3 (zero coverage)\nNeeded: P-384 sign/verify KAT (RFC 6979 Appendix A.2.6 provides test vectors), P-384 ECDH round-trip, secp256k1 ECDH round-trip.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T06:32:43Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T07:29:25Z",
+  "closed_at": "2026-04-12T07:29:25Z",
+  "close_reason": "Added P-384 verify KAT (pyca cross-verify), P-384 ECDH round-trip. secp256k1 ECDH not testable: wc_ecc_shared_secret returns unrecognized error even with wolfSSL-generated keys; new bead filed for investigation."
+}

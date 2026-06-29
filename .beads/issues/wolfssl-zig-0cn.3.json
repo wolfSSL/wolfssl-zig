@@ -1,0 +1,30 @@
+{
+  "id": "wolfssl-zig-0cn.3",
+  "title": "isBadSignatureError includes BAD_FUNC_ARG, masking programming errors",
+  "description": "isBadSignatureError() matches BAD_FUNC_ARG alongside SIG_VERIFY_E, ASN_SIG_CONFIRM_E, ECC_BAD_ARG_E. In Ed25519/Ed448 verify paths this check precedes mapCryptoError, so a programming error (wrong sig length, null ptr) returns error.AuthenticationFailed instead of error.BadFuncArg. Trigger: caller passes incorrect SIGNATURE_SIZE or a zero-length message to wc_ed25519_verify_msg; wolfSSL returns BAD_FUNC_ARG; Zig returns AuthenticationFailed rather than propagating the error. This silently converts a bug into a verification failure, hiding the root cause.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:54:01Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T17:04:47Z",
+  "closed_at": "2026-04-12T17:04:47Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "library",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-0cn.3",
+      "depends_on_id": "wolfssl-zig-0cn",
+      "type": "parent-child",
+      "created_at": "2026-04-12T09:54:00Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

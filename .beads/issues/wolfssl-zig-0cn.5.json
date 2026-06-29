@@ -1,0 +1,31 @@
+{
+  "id": "wolfssl-zig-0cn.5",
+  "title": "PSS salt_len=null path untested for both signPss and verifyPss",
+  "description": "salt_len: ?u32 maps null to RSA_PSS_SALT_LEN_DEFAULT (-1). All tests pass an explicit salt length (32). Two untested behaviors: (1) signPss with null generates a signature — is the salt actually hash-length? (2) verifyPss with null auto-detects — wc_RsaPSS_CheckPadding_ex behavior with saltLen=-1 is undocumented. If wolfSSL does not auto-detect in CheckPadding_ex and requires an exact length, null will silently reject valid signatures. Add a round-trip test: sign with null salt_len, verify with null salt_len.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:54:16Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T17:04:52Z",
+  "closed_at": "2026-04-12T17:04:52Z",
+  "close_reason": "Closed",
+  "labels": [
+    "api-contract",
+    "library",
+    "review",
+    "risk"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-0cn.5",
+      "depends_on_id": "wolfssl-zig-0cn",
+      "type": "parent-child",
+      "created_at": "2026-04-12T09:54:15Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

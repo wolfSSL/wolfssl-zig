@@ -1,0 +1,30 @@
+{
+  "id": "wolfssl-zig-0cn.8",
+  "title": "certVersion() docstring leaks wolfSSL -1 return value as implementation detail",
+  "description": "The docstring says 'Returns null if wolfSSL_X509_get_version signals an error (returns -1)'. From a caller's perspective, -1 is an implementation detail of wolfSSL's C API. The docstring should say what the Zig API promises, not how wolfSSL implements it. Suggested rewrite: 'Returns null if the version field cannot be determined (e.g., from a corrupt or unusual certificate).'",
+  "status": "closed",
+  "priority": 4,
+  "issue_type": "chore",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:54:46Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T17:04:51Z",
+  "closed_at": "2026-04-12T17:04:51Z",
+  "close_reason": "Closed",
+  "labels": [
+    "library",
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-0cn.8",
+      "depends_on_id": "wolfssl-zig-0cn",
+      "type": "parent-child",
+      "created_at": "2026-04-12T09:54:45Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

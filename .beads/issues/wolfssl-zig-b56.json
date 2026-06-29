@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-b56",
+  "title": "Document or fix sensitive-return zeroing (sharedSecret/exportPrivateRaw)",
+  "description": "wolfSSL source analysis (ecc.c) results:\n\nINTERNAL SCRATCH - mostly OK:\n- result-\u003ex and result-\u003ey (intermediate ECDH point) are cleared with mp_forcezero() before return (ecc.c:4999-5001)\n- Private key scalar k cleared on cofactor path (ecc.c:5011-5012)\n\nOUTPUT BUFFER ON ERROR - NOT zeroed:\n- wc_ecc_shared_secret only calls XMEMSET(out, 0, x) on the SUCCESS path (ecc.c:4993)\n- On error paths (BUFFER_E at line 4988, mulmod failure, curve load failure) the output buffer is NOT zeroed\n- SP implementations (sp_ecc_secret_gen_256 etc.) also have no error-path output zeroing\n- In the Zig wrapper, on error the local var out goes out of scope without zeroing — partial computation may remain on the stack\n\nCALLER-SIDE (the original concern):\n- On SUCCESS the returned [KEY_SIZE]u8 copy sits unzeroed in the caller's stack frame until caller zeroes it or it goes out of scope unzeroed\n\nDesign options remain the same: (1) document caller must use 'var' + secureZero, (2) change to output-buffer param, (3) wrapper type with deinit. The wolfSSL error-path finding adds a fourth concern: on error, our local scratch in sharedSecret() should be zeroed before returning the error. Fix: add errdefer secureZero on the local out buffer in sharedSecret().",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T06:32:52Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T07:29:08Z",
+  "closed_at": "2026-04-12T07:29:08Z",
+  "close_reason": "Added caller-side zeroing doc comments to exportPrivateRaw() and sharedSecret() in ecc.zig explaining callers must zero sensitive return values after use"
+}

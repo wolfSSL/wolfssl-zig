@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-jia.3",
+  "title": "Add ECC P-256 ECDSA KAT from NIST CAVP",
+  "description": "Use a P-256 ECDSA sign/verify vector from NIST CAVP SigGen or FIPS 186-5. Hardcode private key, message hash, and expected (r,s) signature as DER. Assert wc_ecc_verify_hash returns stat=1.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:28:34Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T01:51:12Z",
+  "closed_at": "2026-04-12T01:51:12Z",
+  "close_reason": "ECC P-256 RFC 6979 §A.2.5 KAT added; 96/96 pass",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-jia.3",
+      "depends_on_id": "wolfssl-zig-jia",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:28:33Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

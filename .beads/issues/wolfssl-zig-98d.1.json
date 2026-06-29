@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-98d.1",
+  "title": "Map 4 observed unmapped crypto codes",
+  "description": "These are the codes that produce 'unmapped' warnings during the current test suite with wolfssl-certs-dir set. All four need entries in mapCryptoError in errors.zig:\\n- -173 BAD_FUNC_ARG: bad argument passed to a wolfCrypt function\\n- -180 AES_GCM_AUTH_E: AES-GCM authentication tag check failure\\n- -188 ASN_NO_SIGNER_E: cert chain has no signer to confirm against\\n- -213 MAC_CMP_FAILED_E: MAC comparison failed\\nAdd a Zig error variant for each and map it. These are the highest priority because they produce observable noise right now.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T03:22:45Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T03:58:34Z",
+  "closed_at": "2026-04-12T03:58:34Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-98d.1",
+      "depends_on_id": "wolfssl-zig-98d",
+      "type": "parent-child",
+      "created_at": "2026-04-11T20:22:45Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

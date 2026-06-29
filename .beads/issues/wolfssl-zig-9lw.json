@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-9lw",
+  "title": "Fix SecureAllocator.secureRemap grows without zeroing old buffer",
+  "description": "SecureAllocator.secureRemap delegates to self.backing.rawRemap for all cases. When the backing allocator moves the allocation (growing), it frees the old buffer through its own free path, bypassing SecureAllocator.secureFree — so the old sensitive data is never zeroed. Fix: always return null from secureRemap, forcing the caller to use the alloc+copy+secureFree path which zeroes correctly.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T06:15:23Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T06:19:19Z",
+  "closed_at": "2026-04-12T06:19:19Z",
+  "close_reason": "Closed"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "wolfssl-zig-ba2",
+  "title": "Research: verify wc_Sha224 == wc_Sha256 typedef assumption holds",
+  "description": "hash.zig allocState(.sha224) does @ptrCast(try opaque_alloc.allocSha256()) relying on wc_Sha224 being typedef'd to wc_Sha256 in wolfSSL. This is currently true (per wolfssl/wolfcrypt/sha256.h) but is an internal implementation detail. If wolfSSL ever separates these types, the ptrCast becomes UB with no compile-time warning. Research: confirm the typedef in the wolfSSL source we depend on. Consider adding a _Static_assert in sizeof_helpers.c that sizeof(wc_Sha224) == sizeof(wc_Sha256) as a compile-time guard.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T05:44:17Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T06:00:05Z",
+  "closed_at": "2026-04-12T06:00:05Z",
+  "close_reason": "Confirmed: wolfssl/wolfcrypt/sha256.h:311 defines 'typedef struct wc_Sha256 wc_Sha224'. The ptrcast is structurally safe on standard builds. Platform ports (TI, Renesas) override this but don't apply to our target. Inline doc added to hash.zig citing the source line."
+}

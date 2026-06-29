@@ -1,0 +1,31 @@
+{
+  "id": "wolfssl-zig-72d.2",
+  "title": "verifyPss: RSA_PSS_SALT_LEN_DISCOVER (-2) not expressible",
+  "description": "salt_len: ?u32 maps null → RSA_PSS_SALT_LEN_DEFAULT (-1, hash-length assumption) and Some(n) → explicit count. There is no way to pass RSA_PSS_SALT_LEN_DISCOVER (-2), which tells wolfSSL to auto-detect the salt length from the PSS EM structure.\n\nCallers who need to verify PSS signatures produced by OpenSSL (which defaults to maximum-length salt, not hash-length salt) must either: (a) know the exact salt length in advance, or (b) have no way to verify. There is no auto-detect path.\n\nwolfSSL defines: RSA_PSS_SALT_LEN_DEFAULT = -1 (hash-length), RSA_PSS_SALT_LEN_DISCOVER = -2 (auto-detect from PSS structure). Only -1 and u32 are exposed.\n\nReal-world impact: any cross-implementation PSS verify where the signer used maximum salt is broken unless the caller knows the key modulus size in advance.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark@wolfssl.com",
+  "created_at": "2026-04-12T17:36:35Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T18:14:57Z",
+  "closed_at": "2026-04-12T18:14:57Z",
+  "close_reason": "Added verifyPssDiscover() using RSA_PSS_SALT_LEN_DISCOVER=-2 literal; KAT test skips when WOLFSSL_PSS_SALT_LEN_DISCOVER absent from build. All 166 tests pass.",
+  "labels": [
+    "api-contract",
+    "library",
+    "review",
+    "risk"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-72d.2",
+      "depends_on_id": "wolfssl-zig-72d",
+      "type": "parent-child",
+      "created_at": "2026-04-12T10:36:35Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

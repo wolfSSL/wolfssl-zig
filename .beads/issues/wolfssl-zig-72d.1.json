@@ -1,0 +1,30 @@
+{
+  "id": "wolfssl-zig-72d.1",
+  "title": "verifyPss: PSS_SALTLEN_E/BAD_PADDING_E leak as non-AuthFailed errors",
+  "description": "Trigger: call verifyPss with a PSS signature whose salt length doesn't match salt_len (e.g. OpenSSL max-salt sig with null), or a sig with corrupt 0xbc terminator.\n\nBad behavior: wc_RsaPSS_Verify_ex (Step 1) returns PSS_SALTLEN_E or BAD_PADDING_E. isBadSignatureError() does not list either constant, so the code falls through to mapCryptoError(), returning error.PssSaltLen or error.BadPadding instead of error.AuthenticationFailed.\n\nThe docstring says 'Returns error.AuthenticationFailed if the signature does not match.' This is violated: callers get an unexpected error variant instead.\n\nFix: in the em_len \u003c 0 branch, also check for PSS_SALTLEN_E and BAD_PADDING_E (and PSS_SALTLEN_RECOVER_E if WOLFSSL_PSS_SALT_LEN_DISCOVER is compiled in) and return error.AuthenticationFailed. These are all PSS structure validation failures, not operational errors.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark@wolfssl.com",
+  "created_at": "2026-04-12T17:36:26Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T18:02:02Z",
+  "closed_at": "2026-04-12T18:02:02Z",
+  "close_reason": "Fixed: added PSS_SALTLEN_E and BAD_PADDING_E checks before isBadSignatureError() in verifyPss Step 1 error branch. Added regression test confirming wrong salt_len returns error.AuthenticationFailed.",
+  "labels": [
+    "correctness",
+    "library",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-72d.1",
+      "depends_on_id": "wolfssl-zig-72d",
+      "type": "parent-child",
+      "created_at": "2026-04-12T10:36:26Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

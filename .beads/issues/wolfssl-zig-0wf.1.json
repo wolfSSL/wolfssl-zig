@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-0wf.1",
+  "title": "Add RSA OAEP encrypt/decrypt (wc_RsaPublicEncrypt_ex with WC_RSA_OAEP_PAD)",
+  "description": "Add RsaPublicKey.encryptOaep and RsaKeyPair.decryptOaep using wc_RsaPublicEncrypt_ex/wc_RsaPrivateDecrypt_ex with WC_RSA_OAEP_PAD and WC_HASH_TYPE_SHA256. Mark the existing v1.5 encrypt/decrypt with a doc comment warning they are deprecated and vulnerable.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:27:40Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T02:39:39Z",
+  "closed_at": "2026-04-12T02:39:39Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-0wf.1",
+      "depends_on_id": "wolfssl-zig-0wf",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:27:39Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

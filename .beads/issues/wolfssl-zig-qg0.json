@@ -1,0 +1,16 @@
+{
+  "id": "wolfssl-zig-qg0",
+  "title": "No standalone RSA public key import blocks external verification",
+  "description": "RsaPublicKey can only be borrowed from a RsaKeyPair. There is no RsaPublicKey.fromDer(). You cannot verify an RSA signature or encrypt to a key received from an external party. The C API provides wc_RsaPublicKeyDecode for this purpose.",
+  "acceptance_criteria": "RsaPublicKey.fromDer() using wc_RsaPublicKeyDecode; test verifies signature created externally (openssl-generated KAT)",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:27:04Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-06-26T20:33:22Z",
+  "closed_at": "2026-04-12T02:23:21Z",
+  "close_reason": "all steps complete"
+}

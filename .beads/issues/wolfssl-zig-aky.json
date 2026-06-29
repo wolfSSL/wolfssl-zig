@@ -1,0 +1,14 @@
+{
+  "id": "wolfssl-zig-aky",
+  "title": "Research: certVersion() silent u8(0) return on wolfSSL error",
+  "description": "wolfSSL_X509_get_version returns c_long. If it returns -1 (error), @intCast(-1 + 1) = u8(0). Caller cannot distinguish 'no version field' from an error. Return type is u8 with no error path. Research: (1) what does wolfSSL actually return for invalid/missing version? (2) Should return type be ?u8 or u8 with documented 0=error convention? (3) Is @intCast safe if wolfSSL returns unexpected large values?",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:10:26Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T16:26:24Z",
+  "closed_at": "2026-04-12T16:26:24Z",
+  "close_reason": "Fixed: certVersion() now returns ?u8; null when wolfSSL_X509_get_version returns -1"
+}

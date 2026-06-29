@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-9du",
+  "title": "Audit ecc.zig / dh.zig API boundary validation",
+  "description": "Check ECC (src/crypto/ecc.zig) and DH (src/crypto/dh.zig) for: sign/verify with zero-length hashes or sigs, sharedSecret with undersized output buffers, DhKeyPair.sharedSecret when generateKeyPair was never called (priv_len == 0 → wc_DhAgree with zero-length private key). The priv_len==0 case is the highest-risk gap: wc_DhAgree may accept it silently and produce a deterministic output.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T06:07:55Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-06-26T20:33:22Z",
+  "closed_at": "2026-04-12T07:38:43Z",
+  "close_reason": "Closed"
+}

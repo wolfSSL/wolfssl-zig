@@ -1,0 +1,29 @@
+{
+  "id": "wolfssl-zig-0cn.9",
+  "title": "Name.oneLine() docstring says 'static buffer' but it is heap-allocated",
+  "description": "The docstring says 'Returns a slice of wolfSSL-internal static buffer — do not free.' But wolfSSL_X509_NAME_oneline(name, NULL, 0) calls XMALLOC (wolfssl/src/x509.c:3848). It is heap-allocated, not a static buffer. 'Do not free' is wrong — the memory is leaked. This is both a readability issue (the docstring is false) and the root cause of the correctness bug filed separately. The docstring needs to match reality, which requires fixing the API.",
+  "status": "closed",
+  "priority": 4,
+  "issue_type": "chore",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:54:52Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T17:05:23Z",
+  "closed_at": "2026-04-12T17:05:23Z",
+  "close_reason": "fixed as part of 0cn.1: oneLine() now takes caller-provided buffer; docstring rewritten to match",
+  "labels": [
+    "library",
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-0cn.9",
+      "depends_on_id": "wolfssl-zig-0cn",
+      "type": "parent-child",
+      "created_at": "2026-04-12T09:54:52Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

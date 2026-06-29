@@ -1,0 +1,28 @@
+{
+  "id": "wolfssl-zig-72d.6",
+  "title": "PaddingHash enum preventing hash/MGF mismatch is correct",
+  "description": "Replacing separate hash_type and mgf parameters with a single PaddingHash enum prevents the class of bug where a caller passes SHA-256 for hash and SHA-384 for MGF1. wolfSSL accepts any combination silently; the Zig API makes mismatches a compile error. A reviewer might ask 'what if someone needs SHA-384 hash with SHA-512 MGF?' — this is not a valid RFC 8017 combination; the spec requires hash and MGF1 hash to be the same algorithm. Defend this.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "mark@wolfssl.com",
+  "created_at": "2026-04-12T17:37:19Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T18:15:11Z",
+  "closed_at": "2026-04-12T18:15:11Z",
+  "close_reason": "Decision record only; no code change required.",
+  "labels": [
+    "library",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-72d.6",
+      "depends_on_id": "wolfssl-zig-72d",
+      "type": "parent-child",
+      "created_at": "2026-04-12T10:37:18Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

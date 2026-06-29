@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-jia.4",
+  "title": "Add AES-GCM KAT from NIST CAVP GCM vectors",
+  "description": "Use AES-128-GCM or AES-256-GCM vectors from NIST CAVP or SP 800-38D. Hardcode key, nonce, plaintext, AAD, expected ciphertext, expected tag. Assert encrypt matches and decrypt succeeds; tampered tag must return an error.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:28:34Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T01:51:13Z",
+  "closed_at": "2026-04-12T01:51:13Z",
+  "close_reason": "AES-128-GCM NIST SP 800-38D KAT added; 96/96 pass",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-jia.4",
+      "depends_on_id": "wolfssl-zig-jia",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:28:34Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

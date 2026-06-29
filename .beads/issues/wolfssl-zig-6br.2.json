@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-6br.2",
+  "title": "Add X25519 public key import from bytes",
+  "description": "Add X25519.PublicKey type in src/crypto/curve25519.zig. Constructor fromBytes accepts 32-byte little-endian key (RFC 7748). Uses wc_curve25519_import_public_ex with EC25519_LITTLE_ENDIAN. X25519.KeyPair.sharedSecret should accept PublicKey peer, not KeyPair.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:27:48Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T02:33:46Z",
+  "closed_at": "2026-04-12T02:33:46Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-6br.2",
+      "depends_on_id": "wolfssl-zig-6br",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:27:48Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "wolfssl-zig-0cn.13",
+  "title": "pub const c in root.zig exports entire wolfSSL C namespace",
+  "description": "root.zig line 1: 'pub const c = @import(\"c.zig\").c' makes every wolfSSL C constant, struct, and function accessible as wolfssl.c.something. A Zig library binding should not expose its C underbelly as part of its public surface — callers should depend only on the Zig wrappers. Fix: remove pub from this line (change to 'const c = ...'). Side effect: Certificate.fromBorrowed(x509: *c.WOLFSSL_X509) becomes uncallable from outside the package (it requires wolfssl.c.WOLFSSL_X509 to type-check), so it should also be removed or made non-pub.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark@wolfssl.com",
+  "created_at": "2026-04-12T17:14:31Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T17:16:03Z",
+  "closed_at": "2026-04-12T17:16:03Z",
+  "close_reason": "fixed: pub const c removed from root.zig; Certificate.fromBorrowed made package-private",
+  "labels": [
+    "api-contract",
+    "library",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-0cn.13",
+      "depends_on_id": "wolfssl-zig-0cn",
+      "type": "parent-child",
+      "created_at": "2026-04-12T10:14:30Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "wolfssl-zig-98d.2",
+  "title": "Map crypto signature and padding error codes",
+  "description": "Crypto errors related to signature verification and padding failures that are reachable from the current bindings but not yet in mapCryptoError:\\n- SIG_VERIFY_E: signature verification failed\\n- ASN_SIG_CONFIRM_E: ASN signature confirmation failed\\n- ECC_BAD_ARG_E: bad ECC argument\\n- ECC_INF_E: ECC point at infinity\\n- BAD_PADDING_E: bad padding\\n- RSA_PAD_E: RSA padding error\\n- PSS_SALTLEN_E: RSA-PSS salt length error\\nThese come up in verify paths and should map to descriptive errors rather than Unexpected.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T03:22:51Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T03:58:34Z",
+  "closed_at": "2026-04-12T03:58:34Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-98d.2",
+      "depends_on_id": "wolfssl-zig-98d",
+      "type": "parent-child",
+      "created_at": "2026-04-11T20:22:51Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

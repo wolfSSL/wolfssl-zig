@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-14f",
+  "title": "Add Certificate serial number and version",
+  "description": "Certificate.zig is missing serialNumber() and version() accessors. wolfSSL provides wolfSSL_X509_get_serial_number(x509, buf, \u0026sz) returning bytes in buf, and wolfSSL_X509_get_version(x509) returning a long (0=v1, 1=v2, 2=v3). These are basic certificate introspection fields needed for logging and validation.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T15:44:29Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T15:47:39Z",
+  "closed_at": "2026-04-12T15:47:39Z",
+  "close_reason": "Closed"
+}

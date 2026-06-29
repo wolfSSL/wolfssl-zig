@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-0wf.2",
+  "title": "Add OAEP known-answer test",
+  "description": "Add KAT for RSA OAEP encrypt/decrypt using NIST OAEP test vectors or OpenSSL-generated ciphertext. Vectors hardcoded as hex literals. Decrypt must produce the correct plaintext; a tampered ciphertext must return an error.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:27:40Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T02:39:39Z",
+  "closed_at": "2026-04-12T02:39:39Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-0wf.2",
+      "depends_on_id": "wolfssl-zig-0wf",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:27:40Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

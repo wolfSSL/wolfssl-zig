@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-4dh.1",
+  "title": "Verify HMAC-SHA3 type-id mapping in hmac.zig is correct",
+  "description": "Read hmac.zig and confirm the switch that maps hash.Algorithm to WC_* HMAC type constants correctly maps sha3_256→WC_SHA3_256, sha3_384→WC_SHA3_384, sha3_512→WC_SHA3_512. Document finding either way.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "chore",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:28:16Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T02:40:54Z",
+  "closed_at": "2026-04-12T02:40:54Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-4dh.1",
+      "depends_on_id": "wolfssl-zig-4dh",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:28:15Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

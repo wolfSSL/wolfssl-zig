@@ -1,0 +1,30 @@
+{
+  "id": "wolfssl-zig-0cn.1",
+  "title": "Name.oneLine() leaks heap memory per call",
+  "description": "wolfSSL_X509_NAME_oneline(name, NULL, 0) calls XMALLOC (confirmed in wolfssl/src/x509.c:3848). The Zig wrapper has no mechanism to free the returned pointer — every call to oneLine() leaks one allocation. The docstring says 'wolfSSL-internal static buffer — do not free' but the buffer is heap-allocated, not static. With WOLFSSL_STATIC_MEMORY defined, the function returns NULL (making oneLine() always return null). Without it, it leaks. Fix: either require a caller-provided buffer (matching the pattern used by notBefore/notAfter/commonName), or document the free requirement and return a type that includes a destructor.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:53:48Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T17:04:49Z",
+  "closed_at": "2026-04-12T17:04:49Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "library",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-0cn.1",
+      "depends_on_id": "wolfssl-zig-0cn",
+      "type": "parent-child",
+      "created_at": "2026-04-12T09:53:47Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

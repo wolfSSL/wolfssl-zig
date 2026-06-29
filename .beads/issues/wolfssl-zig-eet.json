@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-eet",
+  "title": "Fix Ed448.PublicKey.verify defer-on-uninit bug",
+  "description": "Ed448.PublicKey.verify calls wc_ed448_free unconditionally via defer, even if wc_ed448_init failed. This is unsafe — calling wc_ed448_free on a partially-initialized struct is undefined behavior. The correct pattern (used in KeyPair.generate) registers wc_ed448_free via errdefer only after init succeeds. Fix: use an init_ok flag to guard the free call, and add inline doc explaining errdefer sequencing.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T06:15:30Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T06:19:19Z",
+  "closed_at": "2026-04-12T06:19:19Z",
+  "close_reason": "Closed"
+}

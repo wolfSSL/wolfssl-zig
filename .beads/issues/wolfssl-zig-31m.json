@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-31m",
+  "title": "Audit curve25519.zig / x448.zig API boundary validation",
+  "description": "Check Curve25519 (X25519) and X448 (src/crypto/curve25519.zig, x448.zig) for the same pattern. X448 uses opaque_alloc; verify errdefer on allocCurve448 is correct in both KeyPair.generate and PublicKey.fromBytes. Check that sharedSecret output buffer handling cannot silently truncate.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T06:07:54Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-06-26T20:33:22Z",
+  "closed_at": "2026-04-12T07:38:43Z",
+  "close_reason": "Closed"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-6br.3",
+  "title": "Add interop KAT for ECC ECDH and X25519 ECDH using imported public keys",
+  "description": "For each: generate key pair, export public key bytes, import into a fresh PublicKey, compute sharedSecret. Assert result matches a known vector from NIST or RFC. Also test that generating on one side and importing on the other produces the same shared secret as generating on both sides.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:27:49Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T02:33:47Z",
+  "closed_at": "2026-04-12T02:33:47Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-6br.3",
+      "depends_on_id": "wolfssl-zig-6br",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:27:48Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

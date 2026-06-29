@@ -1,0 +1,19 @@
+{
+  "id": "wolfssl-zig-0cn",
+  "title": "Review: wolfssl-zig API hardening batch",
+  "notes": "API contract risk: HIGH — multiple breaking changes across verify() signatures, PSS/OAEP parameters, certVersion() return type, and string-returning functions (notBefore/notAfter/oneLine/cipherSuite/version). Each change is individually correct but there is no migration path, no deprecation, and no semver signal.\nConfidence: 25% chance of a missed bug. Uncertainty driven by: (1) could not read all of wolfSSL's wc_RsaPSS_CheckPadding_ex to confirm behavior with saltLen=-1 (auto-detect assumption); (2) the full rsa.zig file around signPss/decryptOaep was not exhaustively read — only the diff and the verifyPss section; (3) Ed25519/Ed448 opaque allocation paths (wc_ed25519_new, allocEd448) not read in full — init failure paths may have additional edge cases. Would raise confidence if: PSS null salt_len round-trip test added, wolfSSL CheckPadding_ex salt auto-detect behavior confirmed from source or wolfSSL test suite.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:49:04Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-06-26T20:33:22Z",
+  "closed_at": "2026-04-12T17:08:27Z",
+  "close_reason": "all steps complete",
+  "labels": [
+    "library",
+    "review"
+  ]
+}

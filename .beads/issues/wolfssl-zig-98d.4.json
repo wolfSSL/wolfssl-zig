@@ -1,0 +1,24 @@
+{
+  "id": "wolfssl-zig-98d.4",
+  "title": "Map operational/structural crypto error codes",
+  "description": "General operational errors that could surface from any operation but are not yet in mapCryptoError:\\n- BAD_LENGTH_E: invalid length parameter\\n- BAD_STATE_E: operation called in wrong state\\n- NOT_COMPILED_IN: feature not compiled into this wolfSSL build\\n- HASH_TYPE_E: unsupported or invalid hash type\\n- KEY_EXHAUSTED_E: key usage limit reached\\n- SIG_TYPE_E: unsupported signature type\\n- BAD_KEYWRAP_ALG_E / BAD_KEYWRAP_IV_E: key wrap errors\\nThese produce confusing Unexpected errors and should get descriptive variants.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T03:23:03Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T03:58:36Z",
+  "closed_at": "2026-04-12T03:58:36Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-98d.4",
+      "depends_on_id": "wolfssl-zig-98d",
+      "type": "parent-child",
+      "created_at": "2026-04-11T20:23:02Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

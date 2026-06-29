@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-vut.3",
+  "title": "Add Ed25519 and Ed448 private key export",
+  "description": "Ed25519.KeyPair.exportPrivateBytes using wc_ed25519_export_private_only; Ed448.KeyPair.exportPrivateBytes using wc_ed448_export_private_only. Public export already exists via publicKey(). Test round-trip: export → re-import → sign same message.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:28:02Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T02:55:14Z",
+  "closed_at": "2026-04-12T02:55:14Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-vut.3",
+      "depends_on_id": "wolfssl-zig-vut",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:28:02Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

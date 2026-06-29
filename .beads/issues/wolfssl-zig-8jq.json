@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-8jq",
+  "title": "Add MD5 hash and HMAC-MD5 KATs",
+  "description": "MD5 is defined in hash.Algorithm enum (hash.zig) and wc_Md5Hash is wrapped, but has zero test coverage. Need FIPS 180-1/RFC 1321 test vectors for both Hash(.md5).hash() and HmacMd5.mac(). Even though MD5 is cryptographically weak, the binding must be tested to prove it works correctly.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T15:33:19Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T15:43:06Z",
+  "closed_at": "2026-04-12T15:43:06Z",
+  "close_reason": "Closed"
+}

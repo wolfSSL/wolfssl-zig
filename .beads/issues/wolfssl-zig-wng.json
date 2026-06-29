@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-wng",
+  "title": "Add SECP256K1 to ECC curve enum",
+  "description": "ECC currently wraps only SECP256R1/384R1/521R1. SECP256K1 (the Bitcoin/Ethereum curve) is compiled into this wolfSSL build and works at runtime (tested). Add secp256k1 to the Curve enum with key_size=32. Add ECDSA sign/verify KATs using OpenSSL-generated vectors.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T05:14:41Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T05:16:48Z",
+  "closed_at": "2026-04-12T05:16:48Z",
+  "close_reason": "Closed"
+}

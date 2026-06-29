@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-813.1",
+  "title": "Add RsaKeyPair.signPss and RsaPublicKey.verifyPss",
+  "description": "Add signPss(msg_hash, hash_type, salt_len, out, rng) using wc_RsaPSS_Sign_ex and verifyPss(msg_hash, sig, hash_type, salt_len) using wc_RsaPSS_Verify_ex + wc_RsaPSS_CheckPadding_ex. Expose WC_HASH_TYPE_SHA256 and WC_HASH_TYPE_SHA384 as the common options. WC_MGF1SHA256 / WC_MGF1SHA384 for MGF.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:28:06Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T02:23:13Z",
+  "closed_at": "2026-04-12T02:23:13Z",
+  "close_reason": "signPss/verifyPss added using wc_RsaPSS_Sign_ex/Verify_ex/CheckPadding_ex; 99/99 tests pass",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-813.1",
+      "depends_on_id": "wolfssl-zig-813",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:28:06Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-7us",
+  "title": "Add BLAKE2b and BLAKE2s hash bindings",
+  "description": "wolfSSL provides wc_InitBlake2b/wc_Blake2bUpdate/wc_Blake2bFinal and Blake2s equivalents. BLAKE2 is widely used in modern protocols (Zig stdlib, Argon2, libsodium). Need to add .blake2b and .blake2s to hash.Algorithm, wire into the existing Hash() generic, add to opaque_alloc.zig, and add BLAKE2 official test vectors. Digest size is fixed at construction time (blake2b=64, blake2s=32).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T15:51:19Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T16:03:11Z",
+  "closed_at": "2026-04-12T16:03:11Z",
+  "close_reason": "Implemented and tested: BLAKE2b (64-byte) and BLAKE2s (32-byte) hash bindings with 6 KATs from wolfSSL test suite; streaming AES-GCM encryptor/decryptor with 3 tests including NIST SP 800-38D KAT split into chunked updates"
+}

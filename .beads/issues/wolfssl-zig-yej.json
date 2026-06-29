@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-yej",
+  "title": "Add standalone ChaCha20 stream cipher",
+  "description": "chacha.zig only wraps ChaCha20-Poly1305 AEAD. wolfSSL also provides a standalone ChaCha20 stream cipher (wc_Chacha_SetKey/SetIV/Process) useful for custom protocols. Add ChaCha20 struct with setKey/setIV/process methods in chacha.zig, with RFC 8439 §2.1.2 KAT.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T15:44:30Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T15:47:39Z",
+  "closed_at": "2026-04-12T15:47:39Z",
+  "close_reason": "Closed"
+}

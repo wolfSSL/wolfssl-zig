@@ -1,0 +1,19 @@
+{
+  "id": "wolfssl-zig-72d",
+  "title": "Review: wolfssl-zig 0.2.0 final state",
+  "notes": "API contract risk: MEDIUM — The diff contains one P0 correctness bug (verifyPss error mapping), two P1 API gaps (DISCOVER mode, slice lifetime), and no broken-by-design decisions. The core verify API changes are sound. The PSS error mapping bug is real but only triggers on cross-implementation PSS signatures with non-default salt lengths.\nConfidence: 25% chance of missed bug. Uncertainty driven by: (1) aes.zig streaming AES-GCM (378 lines, stateful encryptor/decryptor) was not reviewed — streaming crypto state machines have historically harbored bugs; (2) scrypt and PBKDF1 implementations not reviewed; (3) ECC_BAD_ARG_E in isBadSignatureError was not verified against wc_ed25519_verify_msg source to confirm it is actually dead code in the Ed context. Would raise confidence if: streaming AES-GCM is covered by cross-implementation KATs (OpenSSL or NIST), scrypt test vectors are from a known source, and Ed25519 verify return codes are confirmed against wolfSSL source.\nConfidence update after reviewing aes.zig and scrypt.zig: scrypt is a thin 3-KAT wrapper with no novel logic. AES-CBC and AES-CTR are well-covered by NIST SP 800-38A KATs. Streaming GCM has NIST SP 800-38D KAT cross-validation plus tamper test. BLAKE2 uses comptime dispatch into wolfSSL's wc_Blake2b/sFinal. No new correctness bugs found beyond the streaming auth hazard (72d.9). Revised confidence: 15% chance of missed bug, mostly residual uncertainty in the streaming GCM state machine under more exotic call sequences (e.g. final() called with no prior update, or update() after final()).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "mark@wolfssl.com",
+  "created_at": "2026-04-12T17:25:39Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-06-26T20:33:22Z",
+  "closed_at": "2026-04-12T17:38:12Z",
+  "close_reason": "Review complete: 1 P0 bug, 2 P1 gaps, 4 Section 6 decisions filed; child issues remain open for follow-up",
+  "labels": [
+    "library",
+    "review"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "wolfssl-zig-4uq",
+  "title": "debug.assert for CBC buffer/alignment checks is UB in release",
+  "description": "AesCbcEncrypt.encrypt and AesCbcDecrypt.decrypt use debug.assert(plaintext.len % 16 == 0) and debug.assert(ciphertext.len \u003e= plaintext.len). In release builds these assertions vanish. Non-16-aligned input will pass to wc_AesCbcEncrypt silently (wolfSSL may return an error, but that is relying on wolfSSL rather than guarding at our boundary). Fix: return error.InvalidInputLength for unaligned input; for buffer size, assert is acceptable since it is a programmer error not a runtime input error.",
+  "acceptance_criteria": "encrypt/decrypt return error.InvalidInputLength for non-block-aligned input; test confirms; inline comment documents the distinction between programming error (size) and runtime error (alignment)",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T05:44:09Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T05:46:04Z",
+  "closed_at": "2026-04-12T05:46:04Z",
+  "close_reason": "Closed"
+}

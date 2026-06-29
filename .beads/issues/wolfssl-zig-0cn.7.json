@@ -1,0 +1,30 @@
+{
+  "id": "wolfssl-zig-0cn.7",
+  "title": "Docstring inconsistency: signPss vs verifyPss salt_len phrasing",
+  "description": "signPss says '/// salt_len: null for hash-length salt (recommended), or an explicit byte count.' but verifyPss says '/// salt_len: null for hash-length assumption, or explicit byte count.' Same parameter, two different descriptions of null. 'hash-length assumption' is ambiguous (is the assumption made by the library, or the caller?). Suggested rewrite for both: '/// salt_len: null to use a salt whose length equals the hash output (recommended), or an explicit byte count.'",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "chore",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:54:40Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T17:04:50Z",
+  "closed_at": "2026-04-12T17:04:50Z",
+  "close_reason": "Closed",
+  "labels": [
+    "elegance",
+    "library",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-0cn.7",
+      "depends_on_id": "wolfssl-zig-0cn",
+      "type": "parent-child",
+      "created_at": "2026-04-12T09:54:39Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

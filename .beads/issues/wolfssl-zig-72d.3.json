@@ -1,0 +1,31 @@
+{
+  "id": "wolfssl-zig-72d.3",
+  "title": "cipherSuite()/version(): returned slice lifetime not documented",
+  "description": "wolfSSL_get_cipher_name and wolfSSL_get_version return pointers to string literals in wolfSSL's internal tables. The returned ?[]const u8 slices therefore point to static storage that lives for the lifetime of the process, not the Connection.\n\nThe old ?[*:0]const u8 return type was explicit about the C-string nature and lifetime. The new ?[]const u8 looks like it might be pointing into connection-local memory and be invalidated by deinit().\n\nCallers who store the returned slice and use it after deinit() are safe (static storage), but callers who assume it's connection-local and avoid storing it are also safe. The contract is unspecified either way.\n\nMissing doc: add a note that the returned slice is valid for the process lifetime (wolfSSL internal string literal) and does not need to be freed or copied.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark@wolfssl.com",
+  "created_at": "2026-04-12T17:36:58Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T18:03:56Z",
+  "closed_at": "2026-04-12T18:03:56Z",
+  "close_reason": "Added lifetime docstring to cipherSuite() and version(): returned slice points to wolfSSL static string table, valid for process lifetime.",
+  "labels": [
+    "api-contract",
+    "library",
+    "review",
+    "risk"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-72d.3",
+      "depends_on_id": "wolfssl-zig-72d",
+      "type": "parent-child",
+      "created_at": "2026-04-12T10:36:57Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

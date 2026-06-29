@@ -1,0 +1,28 @@
+{
+  "id": "wolfssl-zig-0cn.10",
+  "title": "verify() \\!void: eliminates footgun where bool return is ignored",
+  "description": "Changing verify() from \\!bool to \\!void forces callers to handle authentication failure as an error path. The old \\!bool return let callers write 'const ok = try key.verify(...)' and then forget to check ok, silently accepting forged signatures. A reviewer might argue the bool was 'more flexible' — reject this: the flexibility enabled a critical security footgun. The new API makes the happy path 'try key.verify(...)' which is impossible to misuse.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:55:04Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T17:05:25Z",
+  "closed_at": "2026-04-12T17:05:25Z",
+  "close_reason": "decision records — informational only, no action needed",
+  "labels": [
+    "library",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-0cn.10",
+      "depends_on_id": "wolfssl-zig-0cn",
+      "type": "parent-child",
+      "created_at": "2026-04-12T09:55:04Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

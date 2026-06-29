@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-326",
+  "title": "RSA private key import only supports PKCS#1, not PKCS#8",
+  "description": "RsaKeyPair.fromDer only decodes PKCS#1 format (wc_RsaPrivateKeyDecode). Modern tooling (OpenSSL, Go, Java) emits PKCS#8 by default. wolfSSL provides wc_GetPkcs8TraditionalOffset to strip the PKCS#8 wrapper before calling wc_RsaPrivateKeyDecode. Java bindings expose decodePrivateKeyPKCS8().",
+  "acceptance_criteria": "RsaKeyPair.fromPkcs8Der imports a PKCS#8-wrapped RSA private key; test against openssl-generated PKCS#8 key",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "epic",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:27:14Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-06-26T20:33:22Z",
+  "closed_at": "2026-04-12T02:45:44Z",
+  "close_reason": "all steps complete"
+}

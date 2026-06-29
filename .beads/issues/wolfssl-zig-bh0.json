@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-bh0",
+  "title": "Add PBKDF1 KDF binding",
+  "description": "wolfSSL provides wc_PBKDF1 (pwdbased.h) — the legacy OpenSSL-compatible EVP_BytesToKey equivalent. Needed for compatibility with older encrypted PEM files and some legacy protocols. Follow the Pbkdf2() comptime pattern: a Pbkdf1(comptime algo) generic with deriveKey(password, salt, iterations, out). Add RFC 3962 or OpenSSL-compatible test vectors.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T15:44:34Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T15:49:23Z",
+  "closed_at": "2026-04-12T15:49:23Z",
+  "close_reason": "Closed"
+}

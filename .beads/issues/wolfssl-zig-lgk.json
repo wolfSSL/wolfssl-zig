@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-lgk",
+  "title": "P-521 has zero test coverage in ecc.zig",
+  "description": "P-521 (secp521r1) is a supported curve in the ECC API but has no tests at all — no round-trip, no KAT, nothing. Any regression in P-521 key generation, signing, verification, or ECDH is invisible. Add at minimum: a sign/verify KAT from an external oracle (OpenSSL or RFC 6979 §A.2.7) and an ECDH round-trip test.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T06:45:30Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T07:29:20Z",
+  "closed_at": "2026-04-12T07:29:20Z",
+  "close_reason": "Added 4 P-521 tests: verify KAT (pyca cross-verify, RFC 6979 A.2.7 key + SHA-512 hash), exportPrivateRaw KAT, sign/verify round-trip, ECDH round-trip. All pass."
+}

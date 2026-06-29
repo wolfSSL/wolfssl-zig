@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-bjm.1",
+  "title": "Decide and document SHA-224 inclusion policy",
+  "description": "SHA-224 is in the C API and Java bindings. Either: (a) add it to hash.Algorithm and document it is included for compatibility, or (b) explicitly document it is excluded as it offers no security advantage over SHA-256 and introduces surface area. Record the decision.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:28:22Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T03:00:28Z",
+  "closed_at": "2026-04-12T03:00:28Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-bjm.1",
+      "depends_on_id": "wolfssl-zig-bjm",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:28:21Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

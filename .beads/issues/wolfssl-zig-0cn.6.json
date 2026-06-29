@@ -1,0 +1,31 @@
+{
+  "id": "wolfssl-zig-0cn.6",
+  "title": "signPss/verifyPss/encryptOaep/decryptOaep signature changes are breaking",
+  "description": "hash_type: c.wc_HashType and mgf: c_int replaced by algo: PaddingHash across four functions; salt_len: c_int replaced by ?u32. Source-incompatible. PaddingHash is now a new enum in the public API surface. Future hash algorithms (e.g., SHA3-256 when wolfSSL adds MGF1-SHA3 support) cannot be used until PaddingHash is extended. This is a reasonable tradeoff but the constraint is unspecified in documentation.",
+  "notes": "No code fix required — the breaking changes are intentional and correct. Author must: (1) bump semver, (2) changelog: 'signPss/verifyPss/encryptOaep/decryptOaep: replace (hash_type, mgf) pair with PaddingHash enum; replace salt_len: c_int with ?u32 (null = hash-length default, was RSA_PSS_SALT_LEN_DEFAULT = -1)'. Leaving open as a reminder.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:54:30Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T17:08:25Z",
+  "closed_at": "2026-04-12T17:08:25Z",
+  "close_reason": "documented in CHANGELOG.md [0.2.0] Breaking Changes; version bumped to 0.2.0 in build.zig.zon",
+  "labels": [
+    "api-contract",
+    "library",
+    "review",
+    "risk"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-0cn.6",
+      "depends_on_id": "wolfssl-zig-0cn",
+      "type": "parent-child",
+      "created_at": "2026-04-12T09:54:30Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

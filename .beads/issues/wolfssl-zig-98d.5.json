@@ -1,0 +1,24 @@
+{
+  "id": "wolfssl-zig-98d.5",
+  "title": "Audit and extend mapTlsError against ssl.h",
+  "description": "mapTlsError in errors.zig was written by hand and has not been systematically compared against the full set of error codes in wolfssl/ssl.h. Do a systematic audit: list all error codes defined in ssl.h, check each against the existing switch in mapTlsError, and add mappings for any reachable codes that are missing. Pay attention to codes that can appear on a TLS handshake or record-layer failure path even when not doing something exotic.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T03:23:09Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T03:58:37Z",
+  "closed_at": "2026-04-12T03:58:37Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-98d.5",
+      "depends_on_id": "wolfssl-zig-98d",
+      "type": "parent-child",
+      "created_at": "2026-04-11T20:23:08Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

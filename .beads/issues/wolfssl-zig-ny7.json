@@ -1,0 +1,16 @@
+{
+  "id": "wolfssl-zig-ny7",
+  "title": "AesGcm and ChaCha20Poly1305 debug.assert → UB in release",
+  "description": "AesGcm.encrypt (aes.zig:30), AesGcm.decrypt (aes.zig:55), ChaCha20Poly1305.encrypt (chacha.zig:16), and ChaCha20Poly1305.decrypt (chacha.zig:39) all use std.debug.assert for buffer-size checks. In ReleaseFast these are no-ops; if the output buffer is undersized, wc_AesGcmEncrypt / wc_ChaCha20Poly1305_Encrypt writes past the end of the caller's buffer. This is the same UB we just fixed in AesCbcEncrypt/Decrypt and AesCtr, but in pre-existing code the previous review focused on the diff and missed it. Fix: replace with error.BufferTooSmall, same pattern as CBC/CTR.",
+  "acceptance_criteria": "All four assert sites replaced with error.BufferTooSmall; tests pass; inline comment explains rationale",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T06:03:40Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T06:04:42Z",
+  "closed_at": "2026-04-12T06:04:42Z",
+  "close_reason": "Closed"
+}

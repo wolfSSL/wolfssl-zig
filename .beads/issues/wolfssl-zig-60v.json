@@ -1,0 +1,14 @@
+{
+  "id": "wolfssl-zig-60v",
+  "title": "Research: verify wc_curve448_free zeroes private key material",
+  "description": "x448.zig KeyPair.deinit() comment states 'wc_curve448_free handles secure zeroing of private key material internally.' This matches the pattern in ed448.zig. Verify by reading wolfSSL source: wc_curve448_free in wolfssl/wolfcrypt/src/curve448.c. If it does NOT zero the private key, we need to add secureZero of the curve448_key memory before freeCurve448. Document the finding either way with a source reference in the code.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T05:44:20Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T05:59:19Z",
+  "closed_at": "2026-04-12T05:59:19Z",
+  "close_reason": "Confirmed: wc_curve448_free calls ForceZero(key-\u003ek, sizeof(key-\u003ek)) and XMEMSET(key-\u003ep, 0, ...) before returning. Private key bytes are explicitly scrubbed. Source: wolfcrypt/src/curve448.c lines 708-719."
+}

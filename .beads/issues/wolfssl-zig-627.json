@@ -1,0 +1,16 @@
+{
+  "id": "wolfssl-zig-627",
+  "title": "DhKeyPair doc comment lists FFDHE4096 but it is not available",
+  "description": "The top-level doc comment on DhKeyPair lists 'FFDHE4096 → 512-byte keys/secrets' but initFfdhe4096() does not exist because this wolfSSL build lacks HAVE_FFDHE_4096. The inline comment at the bottom explains the absence, but the top doc comment actively misleads. Fix: remove FFDHE4096 from the table, or replace with a note that it requires HAVE_FFDHE_4096.",
+  "acceptance_criteria": "doc comment no longer lists FFDHE4096 as a supported group",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T05:44:13Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T05:46:05Z",
+  "closed_at": "2026-04-12T05:46:05Z",
+  "close_reason": "Closed"
+}

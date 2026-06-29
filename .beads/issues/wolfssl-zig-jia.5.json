@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-jia.5",
+  "title": "Add ChaCha20-Poly1305 KAT from RFC 8439 test vectors",
+  "description": "Use the test vector from RFC 8439 §2.8.2. Hardcode key, nonce, AAD, plaintext, expected ciphertext, expected tag. Assert encrypt matches exactly.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:28:35Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T01:51:13Z",
+  "closed_at": "2026-04-12T01:51:13Z",
+  "close_reason": "ChaCha20-Poly1305 RFC 8439 KAT added; 96/96 pass",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-jia.5",
+      "depends_on_id": "wolfssl-zig-jia",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:28:34Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

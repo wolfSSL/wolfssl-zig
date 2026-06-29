@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-326.2",
+  "title": "KAT: import OpenSSL-generated PKCS#8 RSA key and sign",
+  "description": "Generate with: openssl genrsa 2048 | openssl pkcs8 -topk8 -nocrypt -outform DER. Hardcode as hex literal. Test that fromPkcs8Der succeeds and produces a key that can sign and verify.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:28:12Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T02:45:43Z",
+  "closed_at": "2026-04-12T02:45:43Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-326.2",
+      "depends_on_id": "wolfssl-zig-326",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:28:11Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

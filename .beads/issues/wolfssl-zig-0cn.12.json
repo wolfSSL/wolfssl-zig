@@ -1,0 +1,28 @@
+{
+  "id": "wolfssl-zig-0cn.12",
+  "title": "CMAC verify: inline comment explains wolfSSL ret code semantics with source ref",
+  "description": "The comment explaining ret=1 meaning for wc_AesCmacVerify is precisely the kind of non-obvious wolfSSL C API behavior that would be invisible to future readers without it. The source file reference (wolfcrypt/src/cmac.c wc_AesCmacVerify_ex line ~498) makes it verifiable. A reviewer might suggest removing it as noise — defend it: without this comment, the if (ret == 1) branch looks like an off-by-one quirk, and a future editor might 'fix' it by merging it into the ret \\!= 0 check, breaking the distinction between auth failure and operational error.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:55:17Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T17:05:27Z",
+  "closed_at": "2026-04-12T17:05:27Z",
+  "close_reason": "decision records — informational only, no action needed",
+  "labels": [
+    "library",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-0cn.12",
+      "depends_on_id": "wolfssl-zig-0cn",
+      "type": "parent-child",
+      "created_at": "2026-04-12T09:55:17Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

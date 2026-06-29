@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-5as",
+  "title": "Investigate secp256k1 ECDH failure in wolfSSL",
+  "description": "wc_ecc_shared_secret returns an unrecognized error code for secp256k1 even when using wolfSSL-generated key pairs. Sign/verify works. Likely cause: Koblitz scalar-multiplication path (HAVE_ECC_KOBLITZ defined in options.h) has additional FP_ECC requirements not met by this build. Need to check wolfSSL build flags (FP_ECC, SP_ECC, ECC_SHAMIR) and confirm whether secp256k1 ECDH should work at all. If unsupported, remove sharedSecret from K256 or add a runtime check.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T07:29:32Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T07:41:39Z",
+  "closed_at": "2026-04-12T07:41:39Z",
+  "close_reason": "Investigation complete. secp256k1 ECDH unsupported: no SP_ECC path in wolfSSL, generic path fails with HAVE_ECC_KOBLITZ+FP_ECC. K256.sharedSecret() now @compileError with clear message."
+}

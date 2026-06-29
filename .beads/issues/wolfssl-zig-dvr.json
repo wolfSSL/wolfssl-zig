@@ -1,0 +1,14 @@
+{
+  "id": "wolfssl-zig-dvr",
+  "title": "Doc: Name.oneLine() thread-safety hazard undocumented",
+  "description": "wolfSSL_X509_NAME_oneline(name, NULL, 0) writes to a wolfSSL internal static buffer and returns a pointer to it. Concurrent calls from multiple threads on different Name values will race on the same buffer. This is a real hazard under Zig's parallel test runner. The current comment says 'do not free' but omits thread-safety. Fix: add '// NOT thread-safe: wolfSSL writes to a static internal buffer. Callers that need thread safety must pass a caller-owned buf parameter instead.' and consider whether a safer overload taking a buf param should exist.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:10:32Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T16:19:22Z",
+  "closed_at": "2026-04-12T16:19:22Z",
+  "close_reason": "Fixed: added thread-safety warning to Name.oneLine() doc comment explaining the static buffer hazard and the safe alternative"
+}

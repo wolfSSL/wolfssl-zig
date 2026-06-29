@@ -1,0 +1,48 @@
+{
+  "id": "wolfssl-zig-nij",
+  "title": "Audit all crypto types for consistent API boundary validation",
+  "description": "Three rounds of review found and fixed debug.assert-as-guard in AesGcm, AesCbcEncrypt/Decrypt, AesCtr, and ChaCha20Poly1305. grep confirms no debug.assert remains in RSA, Ed25519, Ed448, Curve25519, X25519, X448, ECC, DH. However the review only checked for that one pattern. The broader question is whether all crypto types validate inputs at their API boundary consistently: no silent truncation, no bad-length data reaching wolfSSL, errdefer pairing for every fallible alloc, and at least one test per error path. This epic tracks that audit.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T06:07:41Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T07:39:25Z",
+  "closed_at": "2026-04-12T07:39:25Z",
+  "close_reason": "All four child audits complete. Fixed dh.zig UninitializedKeyPair guard, x448.zig errdefer gap. rsa.zig and ed25519/ed448 no critical issues.",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-nij",
+      "depends_on_id": "wolfssl-zig-9du",
+      "type": "blocks",
+      "created_at": "2026-04-12T00:30:06Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    },
+    {
+      "issue_id": "wolfssl-zig-nij",
+      "depends_on_id": "wolfssl-zig-mg6",
+      "type": "blocks",
+      "created_at": "2026-04-12T00:30:06Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    },
+    {
+      "issue_id": "wolfssl-zig-nij",
+      "depends_on_id": "wolfssl-zig-31m",
+      "type": "blocks",
+      "created_at": "2026-04-12T00:30:05Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    },
+    {
+      "issue_id": "wolfssl-zig-nij",
+      "depends_on_id": "wolfssl-zig-ey8",
+      "type": "blocks",
+      "created_at": "2026-04-12T00:30:06Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

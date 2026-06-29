@@ -1,0 +1,14 @@
+{
+  "id": "wolfssl-zig-9dm",
+  "title": "Bug: Hmac(.blake2b/.blake2s) compiles but fails at runtime",
+  "description": "wolfSSL's HMAC implementation has no BLAKE2 path — wc_HmacSetKey returns BAD_FUNC_ARG for WC_HASH_TYPE_BLAKE2B/S. But Hmac(.blake2b) is a valid compiling type because Algorithm includes blake2b/2s and wcType() returns the corresponding C constants. A caller gets CryptoError.BadFuncArg at runtime with no compile-time warning. Fix: add @compileError in the Hmac generic for blake2b/blake2s, OR remove blake2b/blake2s from wcType (since that function exists only to serve HMAC/HKDF/PBKDF2).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:09:58Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T16:19:21Z",
+  "closed_at": "2026-04-12T16:19:21Z",
+  "close_reason": "Fixed: added @compileError in Hmac() generic — HMAC-BLAKE2 is now a compile error, not runtime failure"
+}

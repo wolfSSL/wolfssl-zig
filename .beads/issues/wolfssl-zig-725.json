@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-725",
+  "title": "Add streaming AES-GCM API",
+  "description": "The current AesGcm in aes.zig only supports single-shot encrypt/decrypt. wolfSSL provides wc_AesGcmEncryptInit/Update/Final (and decrypt equivalents) for streaming operation. Need AesGcmEncryptor and AesGcmDecryptor structs with init/update/final methods so callers can process unbounded plaintext without allocating full buffers. Use NIST SP 800-38D test vectors.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T15:51:19Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T16:03:11Z",
+  "closed_at": "2026-04-12T16:03:11Z",
+  "close_reason": "Implemented and tested: BLAKE2b (64-byte) and BLAKE2s (32-byte) hash bindings with 6 KATs from wolfSSL test suite; streaming AES-GCM encryptor/decryptor with 3 tests including NIST SP 800-38D KAT split into chunked updates"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-0fz",
+  "title": "Expand x509 Name field access (ST, L, OU, email)",
+  "description": "Name.zig only exposes CN, O, C (commonName/organization/country). wolfSSL's wolfSSL_X509_NAME_get_text_by_NID supports many more fields. Need to add: stateOrProvince(), locality(), organizationalUnit(), emailAddress(). Same pattern as existing fields — NID lookup, caller-provided buffer, null on not-found. Add KATs using the certs/ test certs.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T15:33:20Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T15:43:06Z",
+  "closed_at": "2026-04-12T15:43:06Z",
+  "close_reason": "Closed"
+}

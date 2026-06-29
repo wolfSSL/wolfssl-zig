@@ -1,0 +1,15 @@
+{
+  "id": "wolfssl-zig-d4i",
+  "title": "Add X448 (Curve448) ECDH key exchange",
+  "description": "X448 is the Curve448 ECDH counterpart to X25519. It provides ~224-bit security vs ~128-bit for X25519. RFC 8031 uses X448 in TLS. wolfSSL has HAVE_CURVE448 compiled in on this machine. curve448_key has no wc_curve448_new/delete so it needs opaque_alloc treatment. Follow the X25519 pattern: PublicKey.fromBytes(), KeyPair.generate(), sharedSecret(), exportPrivateRaw(). Add RFC 7748 §6.2 KAT.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T05:11:11Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T05:13:27Z",
+  "closed_at": "2026-04-12T05:13:27Z",
+  "close_reason": "Closed"
+}

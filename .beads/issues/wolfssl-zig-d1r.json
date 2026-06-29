@@ -1,0 +1,16 @@
+{
+  "id": "wolfssl-zig-d1r",
+  "title": "X25519 endianness bug in sharedSecret",
+  "description": "publicKeyBytes exports in EC25519_LITTLE_ENDIAN (RFC 7748) but sharedSecret calls wc_curve25519_shared_secret (the non-_ex variant) which uses big-endian internally. Any real protocol that exchanges public key bytes will produce a byte-reversed shared secret vs the other party. Fix: use wc_curve25519_shared_secret_ex with EC25519_LITTLE_ENDIAN. Add RFC 7748 known-answer test.",
+  "acceptance_criteria": "sharedSecret uses _ex with EC25519_LITTLE_ENDIAN; KAT passes against RFC 7748 §6.1 test vector",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:26:51Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-06-26T20:33:22Z",
+  "closed_at": "2026-04-12T01:34:41Z",
+  "close_reason": "Bug fixed and KAT verified; 91/91 pass with -Dwolfssl-certs-dir"
+}

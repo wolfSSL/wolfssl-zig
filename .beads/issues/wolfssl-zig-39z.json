@@ -1,0 +1,19 @@
+{
+  "id": "wolfssl-zig-39z",
+  "title": "hash.wcType() is pub but is an internal C-bridge helper",
+  "description": "crypto/hash.zig line 26: 'pub fn wcType(comptime algo: Algorithm) c_int' returns a raw wolfSSL C constant. Used only internally by hmac, hkdf, pbkdf1, pbkdf2. No external caller needs this. Fix: remove pub.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark@wolfssl.com",
+  "created_at": "2026-04-12T17:14:59Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T17:15:56Z",
+  "closed_at": "2026-04-12T17:15:56Z",
+  "close_reason": "Cannot be fixed without restructuring: Zig requires pub for ANY cross-file access, including within the same library. hmac.zig, hkdf.zig, pbkdf1.zig, pbkdf2.zig all call hash.wcType() via @import and need pub. The practical concern is mitigated by removing pub const c from root.zig — external callers who get the c_int back from wcType() can't pass it to wolfSSL functions anyway.",
+  "labels": [
+    "api-contract",
+    "library"
+  ]
+}

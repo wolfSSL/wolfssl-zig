@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-vut.2",
+  "title": "Add ECC key export (public X9.63, private raw)",
+  "description": "Add EccKeyPair.exportPublicBytes (wc_ecc_export_x963) and EccKeyPair.exportPrivateBytes (wc_ecc_export_private_only). Test round-trip: generate → export public → fromBytes (EccPublicKey) is consistent with sharedSecret.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:28:02Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T02:55:14Z",
+  "closed_at": "2026-04-12T02:55:14Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-vut.2",
+      "depends_on_id": "wolfssl-zig-vut",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:28:01Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "wolfssl-zig-0cn.2",
+  "title": "certVersion() panics in safe builds on version \u003e= 255",
+  "description": "wolfSSL_X509_get_version returns c_long. The new guard (if v \u003c 0 return null) handles negative but not large positive values. @intCast(v + 1) panics in debug/safe builds if v \u003e= 255. Trigger: adversarially crafted certificate where wolfSSL fails to reject an out-of-range version field and returns v \u003e= 255. Fix: replace @intCast(v + 1) with (std.math.cast(u8, v + 1) orelse null).",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:53:53Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T17:04:46Z",
+  "closed_at": "2026-04-12T17:04:46Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "library",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-0cn.2",
+      "depends_on_id": "wolfssl-zig-0cn",
+      "type": "parent-child",
+      "created_at": "2026-04-12T09:53:53Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

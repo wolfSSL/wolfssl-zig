@@ -1,0 +1,32 @@
+{
+  "id": "wolfssl-zig-72d.9",
+  "title": "AesGcmDecryptor.update() outputs unauthenticated plaintext — undocumented",
+  "description": "Trigger: caller calls dec.update(\u0026pt, ct, \"\") followed by dec.final(\u0026tag), where the tag does not match (tampered ciphertext or wrong key).\n\nBad behavior: wc_AesGcmDecryptUpdate writes decrypted bytes into pt BEFORE the GHASH tag is verified in final(). If final() returns error.AesGcmAuth, pt already contains unauthenticated, potentially attacker-controlled plaintext. The caller has no way to know whether pt is safe to use without checking the final() result — and if they don't discard it immediately, they may process unauthenticated data.\n\nThe docstring says 'Returns error.AesGcmAuth if the tag does not match' but says nothing about the plaintext buffer state on failure. The tamper test (line 512-533) demonstrates the hazard but does not assert that pt is ignored after failure.\n\nThis is the classic streaming AEAD hazard (release-then-authenticate). The one-shot AesGcm.decrypt does not have this problem.\n\nMinimum fix: add to the type docstring: 'WARNING: plaintext written by update() is unauthenticated until final() returns successfully. Do not use the plaintext buffer if final() fails — zero it and discard it. Consider AesGcm (one-shot) when message size permits.'\n\nBetter fix: zero pt on final() failure so the output is not usable.",
+  "notes": "Design decision: use the 'better fix' — zero the plaintext buffer in AesGcmDecryptor.final() on auth failure, so unauthenticated data cannot be used even if the caller ignores the error return.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark@wolfssl.com",
+  "created_at": "2026-04-12T17:55:32Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T18:03:39Z",
+  "closed_at": "2026-04-12T18:03:39Z",
+  "close_reason": "Fixed: AesGcmDecryptor.final() now takes plaintext: []u8 and zeroes it via secureZero on any error (including AesGcmAuth), preventing use of unauthenticated data. Docstring added. Tamper test updated to assert buffer is zeroed on failure.",
+  "labels": [
+    "api-contract",
+    "correctness",
+    "library",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-72d.9",
+      "depends_on_id": "wolfssl-zig-72d",
+      "type": "parent-child",
+      "created_at": "2026-04-12T10:55:31Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

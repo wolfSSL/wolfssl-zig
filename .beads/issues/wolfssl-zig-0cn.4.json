@@ -1,0 +1,31 @@
+{
+  "id": "wolfssl-zig-0cn.4",
+  "title": "All verify() functions: !bool -\u003e !void is an unannounced breaking change",
+  "description": "Every verify() function (EccPublicKey, EccKeyPair, Ed25519.PublicKey, Ed448.PublicKey, RsaPublicKey.verify, RsaPublicKey.verifyPss, AesCmac.verify) changed return type from !bool to !void. Source-incompatible: any caller that pattern-matches on the bool (if (try key.verify(...))) fails to compile. No deprecated alias, no migration note in commit message. The change is correct from a security standpoint (prevents callers from ignoring the return), but needs explicit semver-bump and migration note.",
+  "notes": "No code fix required — the breaking changes are intentional and correct. Author must: (1) bump the semver minor/major version, (2) include migration note in changelog: 'all verify() functions changed from !bool to !void — update callers to use try key.verify(...) instead of const ok = try key.verify(...)'.  Leaving open as a reminder to add the changelog entry before publishing.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:54:08Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T17:08:24Z",
+  "closed_at": "2026-04-12T17:08:24Z",
+  "close_reason": "documented in CHANGELOG.md [0.2.0] Breaking Changes; version bumped to 0.2.0 in build.zig.zon",
+  "labels": [
+    "api-contract",
+    "library",
+    "review",
+    "risk"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-0cn.4",
+      "depends_on_id": "wolfssl-zig-0cn",
+      "type": "parent-child",
+      "created_at": "2026-04-12T09:54:08Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

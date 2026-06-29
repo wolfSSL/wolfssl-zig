@@ -1,0 +1,25 @@
+{
+  "id": "wolfssl-zig-jia.1",
+  "title": "Add Ed25519 KAT from RFC 8037 test vectors",
+  "description": "Use the Ed25519 test vector from RFC 8037 Appendix A or NIST CAVP. Hardcode private key seed, public key, message, and expected signature as hex literals. Assert sign produces exact signature; verify returns true.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:28:33Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T01:51:05Z",
+  "closed_at": "2026-04-12T01:51:05Z",
+  "close_reason": "Ed25519 RFC 8032 §6.1 KAT added; 96/96 pass",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-jia.1",
+      "depends_on_id": "wolfssl-zig-jia",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:28:32Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

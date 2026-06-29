@@ -1,0 +1,14 @@
+{
+  "id": "wolfssl-zig-dwd",
+  "title": "Bug: BLAKE2 cHash OOM returns Unexpected instead of OutOfMemory",
+  "description": "In hash.zig cHash(), BLAKE2 allocation failure does 'catch break :blk -1'. mapCryptoError(-1) has no case for -1, hits else, logs 'unmapped crypto error code: -1', returns CryptoError.Unexpected. wolfSSL's MEMORY_E is -125. Fix: break :blk @as(c_int, c.MEMORY_E) so OOM maps correctly to CryptoError.OutOfMemory.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "bug",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T16:10:16Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T16:19:22Z",
+  "closed_at": "2026-04-12T16:19:22Z",
+  "close_reason": "Fixed: BLAKE2 cHash OOM returns c.MEMORY_E which maps to CryptoError.OutOfMemory via mapCryptoError"
+}

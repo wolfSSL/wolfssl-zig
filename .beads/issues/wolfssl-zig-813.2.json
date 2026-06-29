@@ -1,0 +1,24 @@
+{
+  "id": "wolfssl-zig-813.2",
+  "title": "KAT for RSA PSS sign/verify",
+  "description": "Use NIST FIPS 186-5 RSA PSS test vectors or generate with openssl dgst -sigopt rsa_padding_mode:pss. Hardcode key, message hash, and signature as hex literals. Verify returns true; tampered sig returns false.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "mark.atwood@gmail.com",
+  "created_at": "2026-04-12T01:28:07Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-04-12T02:23:21Z",
+  "closed_at": "2026-04-12T02:23:21Z",
+  "close_reason": "PSS OpenSSL KAT: verify-only (non-deterministic sign); sign/verify round-trip also added; 99/99 pass",
+  "dependencies": [
+    {
+      "issue_id": "wolfssl-zig-813.2",
+      "depends_on_id": "wolfssl-zig-813",
+      "type": "parent-child",
+      "created_at": "2026-04-11T18:28:06Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}
